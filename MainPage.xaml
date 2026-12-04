@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Practica9_Agenda_AnderssonBeltre.MainPage"
+             xmlns:vm="clr-namespace:Practica9_Agenda_AnderssonBeltre.ViewModels"
+             xmlns:helpers="clr-namespace:Practica9_Agenda_AnderssonBeltre.Helpers"
+             Title="Agenda de Contactos"
+             BackgroundColor="White">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <helpers:StringToBoolConverter x:Key="StringToBoolConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.BindingContext>
+        <vm:ContactsViewModel/>
+    </ContentPage.BindingContext>
+
+    <Grid Padding="15" RowDefinitions="Auto, Auto, *" RowSpacing="12">
+
+        <!-- Formulario -->
+        <Border Grid.Row="0"
+                BackgroundColor="#F5F5F5"
+                Stroke="#DDDDDD"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 10"
+                Padding="15">
+            <StackLayout Spacing="8">
+                <Label Text="📇 Agregar / Editar Contacto"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="Black"/>
+
+                <Entry Placeholder="Nombre *"
+                       Text="{Binding Name, Mode=TwoWay}"
+                       TextColor="Black"
+                       PlaceholderColor="Gray"
+                       FontSize="16"/>
+
+                <Entry Placeholder="Teléfono *"
+                       Text="{Binding Phone, Mode=TwoWay}"
+                       Keyboard="Telephone"
+                       TextColor="Black"
+                       PlaceholderColor="Gray"
+                       FontSize="16"/>
+
+                <Entry Placeholder="Email"
+                       Text="{Binding Email, Mode=TwoWay}"
+                       Keyboard="Email"
+                       TextColor="Black"
+                       PlaceholderColor="Gray"
+                       FontSize="16"/>
+
+                <Entry Placeholder="Dirección"
+                       Text="{Binding Address, Mode=TwoWay}"
+                       TextColor="Black"
+                       PlaceholderColor="Gray"
+                       FontSize="16"/>
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                    <Button Grid.Column="0"
+                            Text="Guardar"
+                            Command="{Binding SaveCommand}"
+                            BackgroundColor="#4CAF50"
+                            TextColor="White"
+                            FontAttributes="Bold"/>
+
+                    <Button Grid.Column="1"
+                            Text="Eliminar"
+                            Command="{Binding DeleteCommand}"
+                            BackgroundColor="#F44336"
+                            TextColor="White"
+                            FontAttributes="Bold"/>
+
+                    <Button Grid.Column="2"
+                            Text="Limpiar"
+                            Command="{Binding ClearCommand}"
+                            BackgroundColor="#9E9E9E"
+                            TextColor="White"
+                            FontAttributes="Bold"/>
+                </Grid>
+            </StackLayout>
+        </Border>
+
+        <!-- BONUS: Buscador en tiempo real -->
+        <Entry Grid.Row="1"
+               Placeholder="🔍 Buscar contactos..."
+               Text="{Binding SearchText, Mode=TwoWay}"
+               TextColor="Black"
+               PlaceholderColor="Gray"
+               FontSize="16"
+               Margin="0,0,0,5"/>
+
+        <!-- Lista de contactos -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Contacts}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedContact, Mode=TwoWay}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="15"
+                            Margin="0,5"
+                            BackgroundColor="White"
+                            Stroke="#CCCCCC"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 10">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ContactsViewModel}}, Path=SelectContactCommand}"
+                                                  CommandParameter="{Binding .}"/>
+                        </Border.GestureRecognizers>
+                        <Grid RowDefinitions="Auto, Auto, Auto, Auto" RowSpacing="4" InputTransparent="True">
+                            <Label Grid.Row="0"
+                                   Text="{Binding Name}"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="#2196F3"/>
+
+                            <Label Grid.Row="1"
+                                   Text="{Binding Phone, StringFormat='📞 {0}'}"
+                                   TextColor="Black"
+                                   FontSize="14"/>
+
+                            <Label Grid.Row="2"
+                                   Text="{Binding Email, StringFormat='📧 {0}'}"
+                                   FontSize="14"
+                                   TextColor="Gray"
+                                   IsVisible="{Binding Email, Converter={StaticResource StringToBoolConverter}}"/>
+
+                            <Label Grid.Row="3"
+                                   Text="{Binding Address, StringFormat='📍 {0}'}"
+                                   FontSize="12"
+                                   TextColor="Gray"
+                                   IsVisible="{Binding Address, Converter={StaticResource StringToBoolConverter}}"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <StackLayout Padding="30" Spacing="10">
+                    <Label Text="💾" FontSize="48" HorizontalOptions="Center"/>
+                    <Label Text="No hay contactos guardados"
+                           FontSize="16"
+                           HorizontalOptions="Center"
+                           TextColor="Gray"/>
+                </StackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
