@@ -98,8 +98,7 @@ Practica09_SQLite_AnderssonBeltre/
 ### Pasos
 1. Clonar el repositorio:
    ```bash
-   git clone [https://github.com/AnderssonBeltreMorillo/Practica09_SQLite_AnderssonBeltre.git](https://github.com/AnderssonBeltreMorillo/Practica09_SQLite_AnderssonBeltre.git)
-   cd Practica09_SQLite_AnderssonBeltre
+   git clone [https://github.com/AnderssonBeltreMorillo/Practica9_Agenda_AnderssonBeltre] cd Practica9_Agenda_AnderssonBeltre
    ```
 2. Abrir la solución `.sln` en **Visual Studio 2022**.
 3. Restaurar paquetes NuGet y recompilar (`Ctrl + Shift + B`).
